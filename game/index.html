@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>山海异兽录 · 开放世界 | Shanhai Open World</title>
+<title>Shanhai Beasts: Open World</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{width:100%;height:100%;overflow:hidden;background:#1a1026;
@@ -15,13 +15,13 @@
     box-shadow:0 8px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,230,180,.25);
     backdrop-filter:blur(6px)}
   #title{position:absolute;top:18px;left:20px;padding:12px 18px 10px;pointer-events:none}
-  #title h1{font-size:26px;letter-spacing:6px;font-weight:800;
+  #title h1{font-size:23px;letter-spacing:1px;font-weight:800;
     background:linear-gradient(90deg,#ffe9b0,#ffb35c,#ff7e67);
     -webkit-background-clip:text;background-clip:text;color:transparent;
     text-shadow:0 2px 18px rgba(255,140,60,.0)}
   #title p{font-size:11px;letter-spacing:3px;color:#ffd9a8;opacity:.85;margin-top:2px}
   #quest{position:absolute;top:18px;right:20px;width:300px;padding:14px 16px;pointer-events:none}
-  #quest .tag{display:inline-block;font-size:11px;letter-spacing:2px;color:#1c1026;
+  #quest .tag{display:inline-block;font-size:11px;letter-spacing:1px;color:#1c1026;
     background:linear-gradient(90deg,#ffd76e,#ff9d5c);border-radius:20px;padding:2px 10px;font-weight:700}
   #quest h2{font-size:18px;margin:8px 0 4px;letter-spacing:1px}
   #quest p{font-size:13px;line-height:1.55;color:#ffe8c9;opacity:.92}
@@ -40,13 +40,13 @@
     border-radius:5px;padding:0 6px;margin-right:2px;font-weight:700}
   #minimapWrap{position:absolute;left:20px;top:118px;padding:8px;pointer-events:none}
   #minimap{display:block;border-radius:10px}
-  #minimapWrap .cap{text-align:center;font-size:11px;letter-spacing:4px;color:#ffd9a8;margin-top:5px}
+  #minimapWrap .cap{text-align:center;font-size:11px;letter-spacing:2px;color:#ffd9a8;margin-top:5px}
   #toast{position:absolute;left:50%;top:15%;transform:translate(-50%,-50%) scale(.96);
     text-align:center;pointer-events:none;opacity:0;transition:opacity .5s,transform .5s}
   #toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-  #toast .loc{font-size:44px;font-weight:800;letter-spacing:14px;color:#fff7e0;
+  #toast .loc{font-size:42px;font-weight:800;letter-spacing:3px;color:#fff7e0;
     text-shadow:0 0 26px rgba(255,170,70,.85),0 4px 14px rgba(0,0,0,.6)}
-  #toast .sub{font-size:14px;letter-spacing:6px;color:#ffd9a8;margin-top:6px;
+  #toast .sub{font-size:14px;letter-spacing:2px;color:#ffd9a8;margin-top:6px;
     text-shadow:0 2px 10px rgba(0,0,0,.7)}
   #dialog{position:absolute;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);
     width:min(640px,86vw);padding:16px 22px;opacity:0;pointer-events:none;transition:.45s}
@@ -63,33 +63,33 @@
 <canvas id="game"></canvas>
 
 <div id="title" class="panel">
-  <h1>山海异兽录</h1>
+  <h1>Shanhai Beasts</h1>
   <p>SHANHAI · OPEN WORLD</p>
 </div>
 
-<div id="compass" class="panel">西 &nbsp;·&nbsp; <span class="n">北</span> &nbsp;·&nbsp; 东</div>
+<div id="compass" class="panel">W &nbsp;·&nbsp; <span class="n">N</span> &nbsp;·&nbsp; E</div>
 
 <div id="quest" class="panel">
-  <span class="tag">主线任务</span>
-  <h2 id="questTitle">初入山海</h2>
+  <span class="tag">MAIN QUEST</span>
+  <h2 id="questTitle">Into the Shanhai</h2>
   <p id="questDesc"></p>
   <div class="dist" id="questDist"></div>
 </div>
 
 <div id="minimapWrap" class="panel">
   <canvas id="minimap" width="176" height="176"></canvas>
-  <div class="cap">山 海 全 图</div>
+  <div class="cap">WORLD MAP</div>
 </div>
 
 <div id="bars" class="panel">
-  <div class="barRow">气血<div class="bar" id="hp"><i style="width:100%"></i></div></div>
-  <div class="barRow">体力<div class="bar" id="st"><i style="width:100%"></i></div></div>
-  <div class="barRow">灵力<div class="bar" id="xp"><i style="width:35%"></i></div></div>
+  <div class="barRow">HP<div class="bar" id="hp"><i style="width:100%"></i></div></div>
+  <div class="barRow">Stamina<div class="bar" id="st"><i style="width:100%"></i></div></div>
+  <div class="barRow">Spirit<div class="bar" id="xp"><i style="width:35%"></i></div></div>
 </div>
 
 <div id="help" class="panel">
-  <b>W A S D</b> 移动 &nbsp;<b>Shift</b> 疾跑 &nbsp;<b>空格</b> 冲刺<br>
-  <b>E</b> 骑乘麒麟 &nbsp;<b>F</b> 召唤坐骑 &nbsp;<b>鼠标</b> 点击寻路 / 滚轮缩放
+  <b>W A S D</b> Move &nbsp;<b>Shift</b> Sprint &nbsp;<b>Space</b> Dash<br>
+  <b>E</b> Ride Qilin &nbsp;<b>F</b> Summon &nbsp;<b>Mouse</b> Click to walk / Wheel zoom
 </div>
 
 <div id="toast"><div class="loc" id="toastLoc"></div><div class="sub" id="toastSub"></div></div>
@@ -98,7 +98,7 @@
 <script>
 "use strict";
 /* ============================================================
-   山海异兽录 · 开放世界
+   Shanhai Beasts: Open World
    Pure Canvas 2.5D open world. No network, no dependencies.
    WASD / mouse to explore, ride the qilin, follow the quest chain.
    Screenshot presets: ?shot=1 | 2 | 3 | 4
@@ -128,12 +128,12 @@ const dist2 = (x1,y1,x2,y2)=>{ const dx=x2-x1, dy=y2-y1; return dx*dx+dy*dy; };
 /* ---------- world layout ---------- */
 const WORLD = 2600, YS = 0.82;               // world size, oblique y-scale
 const LANDMARKS = [
-  {id:"qingqiu", x:620,  y:1500, name:"青丘神殿", sub:"九尾狐栖居之地", type:"pagoda"},
-  {id:"fusang",  x:2050, y:820,  name:"扶桑巨树", sub:"金乌栖于其上",   type:"tree"},
-  {id:"kunlun",  x:1300, y:330,  name:"昆仑天门", sub:"登天之路 · 云海之巅", type:"gate"},
-  {id:"guihu",   x:760,  y:2280, name:"归墟灯塔", sub:"万水归处 · 长明之光", type:"lighthouse"},
-  {id:"qiongqi", x:2180, y:1980, name:"穷奇巢穴", sub:"四凶之一 · 慎入", type:"cave"},
-  {id:"village", x:1300, y:1400, name:"桃源村",   sub:"人间烟火 · 异兽共生", type:"village"},
+  {id:"qingqiu", x:620,  y:1500, name:"Qingqiu Temple", sub:"Home of the Nine-Tailed Fox", type:"pagoda"},
+  {id:"fusang",  x:2050, y:820,  name:"Fusang Tree", sub:"Where the Golden Crow roosts",   type:"tree"},
+  {id:"kunlun",  x:1300, y:330,  name:"Kunlun Gate", sub:"Stairway to Heaven · Above the Clouds", type:"gate"},
+  {id:"guihu",   x:760,  y:2280, name:"Guixu Lighthouse", sub:"Where all waters return · Eternal light", type:"lighthouse"},
+  {id:"qiongqi", x:2180, y:1980, name:"Qiongqi Den", sub:"One of the Four Fiends · Enter at your peril", type:"cave"},
+  {id:"village", x:1300, y:1400, name:"Taoyuan Village",   sub:"Where people and beasts live as one", type:"village"},
 ];
 const RIVER = [];                            // river centre-line points
 for(let i=0;i<=40;i++){ const t=i/40;
@@ -242,14 +242,14 @@ objects.sort((a,b)=>a.y-b.y);
 /* ---------- entities ---------- */
 const player = {x:1300,y:1560,vx:0,vy:0,dir:1,face:0,walk:0,moving:false,
   stamina:100,mounted:false,dash:0,target:null};
-const mount  = {x:1370,y:1580,dir:-1,walk:0,name:"麒麟 · 踏云"};
+const mount  = {x:1370,y:1580,dir:-1,walk:0,name:"Qilin · Cloudstep"};
 const beasts = [
-  {kind:"fox",    name:"九尾狐",   x:760,  y:1420, hx:760,  hy:1420, dir:1, t:rnd()*9},
-  {kind:"tiger",  name:"穷奇",     x:2080, y:1880, hx:2080, hy:1880, dir:-1,t:rnd()*9},
-  {kind:"crane",  name:"毕方",     x:1960, y:960,  hx:1960, hy:960,  dir:1, t:rnd()*9},
-  {kind:"turtle", name:"玄龟",     x:900,  y:2260, hx:900,  hy:2260, dir:1, t:rnd()*9},
-  {kind:"deer",   name:"夫诸",     x:1180, y:1180, hx:1180, hy:1180, dir:1, t:rnd()*9},
-  {kind:"fox",    name:"小青丘狐", x:520,  y:1620, hx:520,  hy:1620, dir:-1,t:rnd()*9,small:true},
+  {kind:"fox",    name:"Nine-Tailed Fox",   x:760,  y:1420, hx:760,  hy:1420, dir:1, t:rnd()*9},
+  {kind:"tiger",  name:"Qiongqi",     x:2080, y:1880, hx:2080, hy:1880, dir:-1,t:rnd()*9},
+  {kind:"crane",  name:"Bifang",     x:1960, y:960,  hx:1960, hy:960,  dir:1, t:rnd()*9},
+  {kind:"turtle", name:"Xuangui",     x:900,  y:2260, hx:900,  hy:2260, dir:1, t:rnd()*9},
+  {kind:"deer",   name:"Fuzhu",     x:1180, y:1180, hx:1180, hy:1180, dir:1, t:rnd()*9},
+  {kind:"fox",    name:"Little Qingqiu Fox", x:520,  y:1620, hx:520,  hy:1620, dir:-1,t:rnd()*9,small:true},
 ];
 const orbs = [ {x:980,y:820,got:false},{x:1780,y:1520,got:false},{x:560,y:1960,got:false} ];
 const particles = [], floaters = [];
@@ -262,19 +262,19 @@ for(let i=0;i<130;i++) floaters.push({x:rnd()*WORLD,y:rnd()*WORLD,
 
 /* ---------- quest chain ---------- */
 const QUESTS = [
-  {title:"初入山海 · 拜访青丘", desc:"前往青丘神殿，与九尾狐对话，聆听山海的召唤。",
+  {title:"Into the Shanhai · Visit Qingqiu", desc:"Travel to Qingqiu Temple and speak with the Nine-Tailed Fox.",
    target:()=>LANDMARKS[0], radius:150,
-   who:"九尾狐", say:"旅人，你终于来了。山海灵气正在消散——去收集三颗散落的灵珠，点亮昆仑天门吧。"},
-  {title:"收集灵珠", desc:"在世界各地收集 3 颗灵珠（金色光柱处）。骑麒麟可踏水而行。",
+   who:"Nine-Tailed Fox", say:"Traveler, you have come at last. The spirit of Shanhai is fading — gather the three lost Spirit Orbs and light the Kunlun Gate."},
+  {title:"Gather the Spirit Orbs", desc:"Collect 3 Spirit Orbs across the world (follow the golden pillars). Ride the Qilin to cross water.",
    target:()=>orbs.find(o=>!o.got)||LANDMARKS[2], radius:70,
-   who:"灵珠", say:"灵珠入手，暖意流遍全身。"},
-  {title:"点亮昆仑天门", desc:"带着灵珠登上北境昆仑，穿过云海之巅的天门。",
+   who:"Spirit Orb", say:"Spirit Orb claimed. Warmth spreads through you."},
+  {title:"Light the Kunlun Gate", desc:"Carry the orbs north to Kunlun and pass through the gate above the clouds.",
    target:()=>LANDMARKS[2], radius:170,
-   who:"昆仑天门", say:"天门洞开，星河倾泻。最后，去扶桑巨树下唤醒金乌吧。"},
-  {title:"唤醒金乌", desc:"前往东方扶桑巨树，迎接山海的黎明。",
+   who:"Kunlun Gate", say:"The gate opens and starlight pours down. Now wake the Golden Crow beneath the Fusang Tree."},
+  {title:"Wake the Golden Crow", desc:"Journey east to the Fusang Tree and greet the dawn of Shanhai.",
    target:()=>LANDMARKS[1], radius:190,
-   who:"金乌", say:"黎明已至！山海异兽录 · 开放世界探索完成——自由漫游吧，旅人。"},
-  {title:"自由探索", desc:"山海无垠。去归墟看灯塔，或探一探穷奇巢穴。按 F 召唤麒麟。",
+   who:"Golden Crow", say:"Dawn has come! You have completed Shanhai Beasts: Open World — roam freely, traveler."},
+  {title:"Free Roam", desc:"The Shanhai is boundless. Visit the Guixu Lighthouse, or brave the Qiongqi Den. Press F to summon the Qilin.",
    target:null, radius:0, who:"", say:""},
 ];
 let questIdx = 0, questDoneFlash = 0;
@@ -324,16 +324,16 @@ cv.addEventListener("wheel",e=>{ e.preventDefault();
   cam.zoom=clamp(cam.zoom*(e.deltaY<0?1.09:0.92),.62,1.7); },{passive:false});
 function toggleMount(){
   if(player.mounted){ player.mounted=false; mount.x=player.x+44; mount.y=player.y+10;
-    dialog("麒麟 · 踏云","麒麟在原地等你。按 F 可随时召唤。"); return; }
+    dialog("Qilin · Cloudstep","The Qilin waits where you left it. Press F to summon it anytime."); return; }
   if(dist2(player.x,player.y,mount.x,mount.y)<130*130){
     player.mounted=true; spawnP(player.x,player.y,26,{color:"#ffd76e",up:40});
-    dialog("麒麟 · 踏云","踏云而行！骑乘时可越过河流，速度大幅提升。"); chime(660);
-  } else dialog("提示","麒麟不在附近——按 F 召唤它到你身边。");
+    dialog("Qilin · Cloudstep","Cloudstep! While riding you can cross rivers at great speed."); chime(660);
+  } else dialog("Hint","The Qilin is not nearby — press F to summon it to your side.");
 }
 function summonMount(){ if(player.mounted) return;
   mount.x=player.x-56; mount.y=player.y+16;
   spawnP(mount.x,mount.y,30,{color:"#c9a7ff",up:46}); chime(740);
-  dialog("麒麟 · 踏云","麒麟踏云而来。靠近后按 E 骑乘。"); }
+  dialog("Qilin · Cloudstep","The Qilin arrives on clouds. Come close and press E to ride."); }
 
 /* ---------- screenshot presets ---------- */
 const params=new URLSearchParams(location.search);
@@ -514,7 +514,7 @@ function drawPagoda(L){ const x=SX(L.x),y=SY(L.y),s=Z();
   ctx.lineTo(gx+92*s,gy-88*s); ctx.quadraticCurveTo(gx,gy-72*s,gx-92*s,gy-88*s);
   ctx.closePath(); ctx.fill();
   ctx.fillRect(gx-70*s,gy-72*s,140*s,9*s);
-  label(L.x,L.y-430,"青丘神殿","#ffe9b0",16);
+  label(L.x,L.y-430,"Qingqiu Temple","#ffe9b0",16);
 }
 function drawGiantTree(L){ const x=SX(L.x),y=SY(L.y),s=Z();
   shadow(L.x,L.y,190*s);
@@ -542,7 +542,7 @@ function drawGiantTree(L){ const x=SX(L.x),y=SY(L.y),s=Z();
   for(let i=0;i<36;i++){ const a=i*2.4, rad=(60+(i*37)%190)*s;
     ctx.beginPath(); ctx.arc(x+Math.cos(a)*rad+sway,
       y-440*s+Math.sin(a)*rad*.48,2.6*s,0,7); ctx.fill(); }
-  // golden crow (金乌) circling the crown
+  // golden crow (Golden Crow) circling the crown
   const ca=perf*.00045, cx=x+Math.cos(ca)*235*s, cy=y-520*s+Math.sin(ca*2)*26*s;
   const sun=ctx.createRadialGradient(cx,cy,2,cx,cy,64*s);
   sun.addColorStop(0,"rgba(255,246,200,1)"); sun.addColorStop(.4,"rgba(255,190,80,.75)");
@@ -556,7 +556,7 @@ function drawGiantTree(L){ const x=SX(L.x),y=SY(L.y),s=Z();
   ctx.beginPath(); ctx.moveTo(cx+6*s,cy);
   ctx.quadraticCurveTo(cx+38*s,cy-20*s-flap,cx+52*s,cy-4*s);
   ctx.quadraticCurveTo(cx+30*s,cy+8*s,cx+6*s,cy+5*s); ctx.fill();
-  label(L.x,L.y-700,"扶桑巨树","#ffd9e8",16);
+  label(L.x,L.y-700,"Fusang Tree","#ffd9e8",16);
 }
 function drawGate(L){ const x=SX(L.x),y=SY(L.y),s=Z();
   shadow(L.x,L.y,170*s);
@@ -580,7 +580,7 @@ function drawGate(L){ const x=SX(L.x),y=SY(L.y),s=Z();
   roof(x,y-400*s,238*s,64*s,"#46648f","#2a4066");
   ctx.fillStyle="#22314f"; ctx.fillRect(x-70*s,y-396*s,140*s,36*s);
   ctx.fillStyle="#ffd76e"; ctx.font=`800 ${26*s}px "PingFang SC",sans-serif`;
-  ctx.textAlign="center"; ctx.fillText("昆 仑 天 门",x,y-368*s);
+  ctx.textAlign="center"; ctx.fillText("KUNLUN GATE",x,y-368*s);
   // portal shimmer between pillars
   const pg=ctx.createLinearGradient(x,y-330*s,x,y);
   pg.addColorStop(0,"rgba(140,220,255,.05)");
@@ -590,7 +590,7 @@ function drawGate(L){ const x=SX(L.x),y=SY(L.y),s=Z();
   ctx.strokeStyle="rgba(220,245,255,.8)"; ctx.lineWidth=2*s;
   for(let i=0;i<4;i++){ const px=x+(-66+i*44)*s, off=(perf*.06+i*70)%300;
     ctx.beginPath(); ctx.moveTo(px,y-off*s); ctx.lineTo(px,y-(off+44)*s); ctx.stroke(); }
-  label(L.x,L.y-540,"昆仑天门","#dff2ff",16);
+  label(L.x,L.y-540,"Kunlun Gate","#dff2ff",16);
 }
 function drawLighthouse(L){ const x=SX(L.x),y=SY(L.y),s=Z();
   shadow(L.x,L.y,110*s);
@@ -615,7 +615,7 @@ function drawLighthouse(L){ const x=SX(L.x),y=SY(L.y),s=Z();
   ctx.restore();
   ctx.fillStyle="#5d3d24"; ctx.fillRect(x-13*s,y-44*s,26*s,44*s);
   ctx.fillStyle="#ffd76e"; ctx.beginPath(); ctx.arc(x+7*s,y-22*s,3*s,0,7); ctx.fill();
-  label(L.x,L.y-470,"归墟灯塔","#ffe9b0",16);
+  label(L.x,L.y-470,"Guixu Lighthouse","#ffe9b0",16);
 }
 function drawCave(L){ const x=SX(L.x),y=SY(L.y),s=Z();
   shadow(L.x,L.y,190*s);
@@ -650,7 +650,7 @@ function drawCave(L){ const x=SX(L.x),y=SY(L.y),s=Z();
     ctx.fillStyle="#b388ff"; ctx.beginPath();
     ctx.moveTo(bx+8*s,y+14*s); ctx.lineTo(bx+15*s,y-16*s); ctx.lineTo(bx+23*s,y+14*s);
     ctx.closePath(); ctx.fill(); }
-  label(L.x,L.y-420,"穷奇巢穴","#ffb199",16);
+  label(L.x,L.y-420,"Qiongqi Den","#ffb199",16);
 }
 function drawVillage(L){ const x=SX(L.x),y=SY(L.y),s=Z();
   shadow(L.x,L.y,230*s);
@@ -683,7 +683,7 @@ function drawVillage(L){ const x=SX(L.x),y=SY(L.y),s=Z();
     ctx.fillStyle=g2; ctx.beginPath(); ctx.arc(lx,ly,20*s,0,7); ctx.fill();
     ctx.fillStyle=lc[i%4]; ctx.beginPath();
     ctx.ellipse(lx,ly,9*s,11*s,0,0,7); ctx.fill(); }
-  label(L.x,L.y-330,"桃源村","#ffe9b0",16);
+  label(L.x,L.y-330,"Taoyuan Village","#ffe9b0",16);
 }
 const LANDMARK_DRAW={pagoda:drawPagoda,tree:drawGiantTree,gate:drawGate,
   lighthouse:drawLighthouse,cave:drawCave,village:drawVillage};
@@ -724,7 +724,7 @@ function drawFox(b){ const s=(b.small?.62:1)*Z(), x=SX(b.x), y=SY(b.y);
   ctx.moveTo(36*s,-52*s); ctx.lineTo(41*s,-44*s); ctx.lineTo(36*s,-36*s);
   ctx.lineTo(31*s,-44*s); ctx.closePath(); ctx.fill();
   ctx.restore();
-  if(!b.small) label(b.x,b.y-104,"九尾狐","#ffd9e8",13);
+  if(!b.small) label(b.x,b.y-104,"Nine-Tailed Fox","#ffd9e8",13);
 }
 function drawTiger(b){ const s=Z(), x=SX(b.x), y=SY(b.y), d=b.dir;
   const bob=Math.sin(perf*.003+b.t)*3*s;
@@ -771,7 +771,7 @@ function drawTiger(b){ const s=Z(), x=SX(b.x), y=SY(b.y), d=b.dir;
   ctx.fillStyle="#1c1026"; ctx.beginPath();
   ctx.ellipse(65*s,-62*s,2.2*s,5.5*s,0,0,7); ctx.fill();
   ctx.restore();
-  label(b.x,b.y-150,"穷奇","#d9b8ff",13);
+  label(b.x,b.y-150,"Qiongqi","#d9b8ff",13);
 }
 function drawCrane(b){ const s=Z(), x=SX(b.x), y=SY(b.y), d=b.dir;
   const bob=Math.sin(perf*.0035+b.t)*3*s; shadow(b.x,b.y,26*s);
@@ -794,7 +794,7 @@ function drawCrane(b){ const s=Z(), x=SX(b.x), y=SY(b.y), d=b.dir;
   ctx.closePath(); ctx.fill();
   ctx.fillStyle="#ffcf3f"; ctx.beginPath(); ctx.arc(40*s,-124*s,6*s,0,7); ctx.fill();
   ctx.fillStyle="#1c1026"; ctx.beginPath(); ctx.arc(48*s,-114*s,2.8*s,0,7); ctx.fill();
-  ctx.restore(); label(b.x,b.y-152,"毕方","#ffb3ab",13);
+  ctx.restore(); label(b.x,b.y-152,"Bifang","#ffb3ab",13);
 }
 function drawTurtle(b){ const s=Z(), x=SX(b.x), y=SY(b.y), d=b.dir;
   shadow(b.x,b.y,58*s);
@@ -821,7 +821,7 @@ function drawTurtle(b){ const s=Z(), x=SX(b.x), y=SY(b.y), d=b.dir;
   glow.addColorStop(0,"rgba(190,255,235,.95)"); glow.addColorStop(1,"rgba(120,255,210,0)");
   ctx.fillStyle=glow; ctx.beginPath(); ctx.arc(0,-86*s,34*s,0,7); ctx.fill();
   ctx.fillStyle="#d8fff2"; ctx.beginPath(); ctx.arc(0,-86*s,7*s,0,7); ctx.fill();
-  ctx.restore(); label(b.x,b.y-138,"玄龟","#a8ecd2",13);
+  ctx.restore(); label(b.x,b.y-138,"Xuangui","#a8ecd2",13);
 }
 function drawDeer(b){ const s=Z(), x=SX(b.x), y=SY(b.y), d=b.dir;
   const bob=Math.sin(perf*.004+b.t)*2*s; shadow(b.x,b.y,36*s);
@@ -846,7 +846,7 @@ function drawDeer(b){ const s=Z(), x=SX(b.x), y=SY(b.y), d=b.dir;
     ctx.moveTo((46+e*9)*s,-130*s); ctx.lineTo((34+e*9)*s,-136*s);
     ctx.moveTo((40+e*10)*s,-142*s); ctx.lineTo((30+e*10)*s,-128*s); ctx.stroke(); }
   ctx.fillStyle="#1c1026"; ctx.beginPath(); ctx.arc(66*s,-104*s,3*s,0,7); ctx.fill();
-  ctx.restore(); label(b.x,b.y-176,"夫诸","#ffd9a8",13);
+  ctx.restore(); label(b.x,b.y-176,"Fuzhu","#ffd9a8",13);
 }
 const BEAST_DRAW={fox:drawFox,tiger:drawTiger,crane:drawCrane,turtle:drawTurtle,deer:drawDeer};
 
@@ -950,7 +950,7 @@ function drawPlayer(){
   ctx.quadraticCurveTo(-34*s,-66*s,-14*s,-80*s); ctx.closePath(); ctx.fill();
   ctx.fillStyle="#c12736"; ctx.fillRect(-13*s,-97*s,27*s,8*s);
   ctx.restore();
-  label(player.x,player.y-(riding?300:176),"旅人","#c9fff6",12);
+  label(player.x,player.y-(riding?300:176),"Traveler","#c9fff6",12);
 }
 
 /* ---------- update ---------- */
@@ -1010,14 +1010,14 @@ function update(dt){
   const q=QUESTS[questIdx];
   if(q.target){ const t=q.target();
     const d=Math.hypot(t.x-player.x,t.y-player.y);
-    questDist.textContent="◆ 目标距离 "+Math.round(d/10)+" 米"+
-      (questIdx===1?" · 灵珠 "+orbs.filter(o=>o.got).length+" / 3":"");
+    questDist.textContent="◆ Objective "+Math.round(d/10)+" m"+
+      (questIdx===1?" · Orbs "+orbs.filter(o=>o.got).length+" / 3":"");
     if(d<q.radius){
       if(questIdx===1){ const orb=orbs.find(o=>!o.got&&
           dist2(o.x,o.y,player.x,player.y)<90*90);
         if(orb){ orb.got=true; spawnP(orb.x,orb.y-40,42,{color:"#ffd76e",up:70});
-          chime(1046); dialog("灵珠","灵珠入手（"+orbs.filter(o=>o.got).length+
-            " / 3），暖意流遍全身。");
+          chime(1046); dialog("Spirit Orb","Spirit Orb claimed ("+orbs.filter(o=>o.got).length+
+            " / 3). Warmth spreads through you.");
           if(orbs.every(o=>o.got)){ questIdx=2; refreshQuest(); } }
       } else { dialog(q.who,q.say); chime(880);
         spawnP(player.x,player.y-60,70,{color:"#ffd76e",up:110,sp:90});
@@ -1027,7 +1027,7 @@ function update(dt){
           (35+questIdx*16)+"%";
       }
     }
-  } else questDist.textContent="◆ 自由探索中";
+  } else questDist.textContent="◆ Free roaming";
   // location toast
   let near=null, nd=1e9;
   for(const L of LANDMARKS){ const d=dist2(player.x,player.y,L.x,L.y);
@@ -1078,7 +1078,7 @@ function drawOrb(o){ if(o.got) return;
   ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(x-5*s,y-5*s,5.5*s,0,7); ctx.fill();
   ctx.strokeStyle="rgba(255,220,150,.85)"; ctx.lineWidth=2.6*s;
   ctx.beginPath(); ctx.ellipse(x,y,27*s,9*s,perf*.0016,0,7); ctx.stroke();
-  label(o.x,o.y-118,"灵珠","#ffe9b0",12);
+  label(o.x,o.y-118,"Spirit Orb","#ffe9b0",12);
 }
 function atmosphere(){
   // sunset wash + sun + god-ray tint, driven by dayPhase
@@ -1157,7 +1157,7 @@ function render(){
   for(const b of beasts) scene.push({y:b.y,draw:()=>BEAST_DRAW[b.kind](b)});
   if(!player.mounted) scene.push({y:mount.y,draw:()=>
     { drawQilin(mount.x,mount.y,mount.dir,mount.walk,false);
-      label(mount.x,mount.y-196,"麒麟 · 踏云","#ffd9a8",12); }});
+      label(mount.x,mount.y-196,"Qilin · Cloudstep","#ffd9a8",12); }});
   else scene.push({y:player.y-1,draw:()=>
     drawQilin(player.x,player.y,player.dir,player.walk,true)});
   scene.push({y:player.y,draw:drawPlayer});
@@ -1196,7 +1196,7 @@ function drawMinimap(){
   mmx.arc(player.x*k,player.y*k,4.2,0,7); mmx.fill();
   mmx.strokeStyle="#fff"; mmx.lineWidth=1.6; mmx.stroke();
   mmx.fillStyle="#ffe9b0"; mmx.font="700 11px sans-serif"; mmx.textAlign="center";
-  mmx.fillText("北",S/2,13);
+  mmx.fillText("N",S/2,13);
 }
 function frame(now){
   perf=now;
@@ -1205,8 +1205,8 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-if(!shotId) setTimeout(()=>{ toast("桃源村","人间烟火 · 异兽共生");
-  dialog("九尾狐","旅人，欢迎来到山海。跟随金色光柱，先来青丘神殿找我吧。"); },600);
+if(!shotId) setTimeout(()=>{ toast("Taoyuan Village","Where people and beasts live as one");
+  dialog("Nine-Tailed Fox","Welcome to Shanhai, traveler. Follow the golden pillar and find me at Qingqiu Temple."); },600);
 </script>
 </body>
 </html>
